@@ -147,12 +147,12 @@
     {
       "id": "oh-my-opencode",
       "name": "oh-my-opencode",
-      "description": "OpenCode 配置管理",
-      "check": "test -f ~/.oh-my-opencode/config.yaml || test -d ~/.oh-my-opencode",
-      "checkInstalled": "test -d ~/.oh-my-opencode",
-      "install": "opencode init",
-      "uninstall": "rm -rf ~/.oh-my-opencode",
-      "getPath": "echo ~/.oh-my-opencode",
+      "description": "OpenCode 配置文件",
+      "check": "test -f ~/.config/opencode/oh-my-opencode.json",
+      "checkInstalled": "test -f ~/.config/opencode/oh-my-opencode.json",
+      "install": "echo '请在 OpenCode 中运行 :config 命令初始化'",
+      "uninstall": "rm -f ~/.config/opencode/oh-my-opencode.json",
+      "getPath": "echo ~/.config/opencode",
       "dependsOn": ["opencode"],
       "category": "ai-tool"
     },
