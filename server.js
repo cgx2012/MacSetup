@@ -61,6 +61,7 @@ app.get('/api/tools', async (req, res) => {
         ...tool,
         installed,
         installPath,
+        configured: tool.checkConfigured ? (await execCommand(tool.checkConfigured)).success : null,
         dependencyStatus
       };
     })
@@ -145,6 +146,49 @@ app.post('/api/uninstall/:toolId', async (req, res) => {
     res.json({
       success: !installed,
       message: !installed ? `${tool.name} 卸载成功` : `${tool.name} 卸载失败`
+    });
+  });
+});
+
+// API: 配置工具
+app.post('/api/configure/:toolId', async (req, res) => {
+  const { toolId } = req.params;
+  const tool = tools.find((t) => t.id === toolId);
+
+  if (!tool) {
+    return res.status(404).json({ success: false, message: '工具不存在' });
+  }
+
+  if (!tool.configure) {
+    return res.status(400).json({ success: false, message: '该工具不支持配置' });
+  }
+
+  // 检查工具是否已安装
+  const installed = await checkToolInstalled(tool);
+  if (!installed) {
+    return res.status(400).json({ success: false, message: `请先安装 ${tool.name}` });
+  }
+
+  // 执行配置命令
+  console.log(`正在配置 ${tool.name}...`);
+  console.log(`命令: ${tool.configure}`);
+
+  exec(tool.configure, { shell: '/bin/zsh' }, async (error, stdout, stderr) => {
+    if (error) {
+      console.error(`配置 ${tool.name} 失败:`, error.message);
+      return res.status(500).json({
+        success: false,
+        message: `配置失败: ${error.message}`,
+        output: stderr
+      });
+    }
+
+    const configured = tool.checkConfigured ? (await execCommand(tool.checkConfigured)).success : false;
+
+    res.json({
+      success: true,
+      message: configured ? `${tool.name} 配置成功` : `${tool.name} 配置失败`,
+      configFile: tool.configFile
     });
   });
 });

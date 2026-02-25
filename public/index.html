@@ -225,6 +225,41 @@
       background: #5a6268;
     }
 
+    .btn-configure {
+      background: #007bff;
+      color: white;
+    }
+
+    .btn-configure:hover:not(:disabled) {
+      background: #0056b3;
+    }
+
+    .btn-configure:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    .btn-configure.configured {
+      background: #6c757d;
+    }
+
+    .configured-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      background: #d4edda;
+      color: #155724;
+      margin-left: 10px;
+    }
+
+    .configured-badge.not-configured {
+      background: #fff3cd;
+      color: #856404;
+    }
+
     .btn-loading {
       opacity: 0.6;
       cursor: not-allowed;
@@ -341,6 +376,15 @@
           📁 安装路径: <code>{{ tool.installPath }}</code>
         </div>
 
+        <div v-if="tool.configured !== null" style="margin-top: 10px;">
+          <span class="configured-badge" :class="tool.configured ? '' : 'not-configured'">
+            {{ tool.configured ? '✅ 已配置' : '⚠️ 未配置' }}
+          </span>
+          <span v-if="tool.configFile" style="font-size: 0.8rem; color: #666; margin-left: 8px;">
+            配置文件: {{ tool.configFile }}
+          </span>
+        </div>
+
         <div class="tool-dependencies">
           <div class="dep-label">依赖:</div>
           <div class="dep-list">
@@ -365,6 +409,16 @@
             @click="installTool(tool)"
           >
             {{ installing === tool.id ? '安装中...' : '📥 安装' }}
+          </button>
+          
+          <button 
+            v-if="tool.installed && tool.configure"
+            class="btn btn-configure"
+            :class="{ 'configured': tool.configured }"
+            :disabled="tool.configured"
+            @click="configureTool(tool)"
+          >
+            {{ configuring === tool.id ? '配置中...' : (tool.configured ? '⚙️ 已配置' : '⚙️ 配置') }}
           </button>
           
           <button 
@@ -396,8 +450,8 @@
         const loading = ref(false);
         const installing = ref(null);
         const uninstalling = ref(null);
+        const configuring = ref(null);
         const errorMsg = ref(null);
-        const toast = ref({ show: false, message: '', type: 'success' });
 
         const installedCount = computed(() => tools.value.filter(t => t.installed).length);
         const notInstalledCount = computed(() => tools.value.filter(t => !t.installed).length);
@@ -505,6 +559,27 @@
           }
         };
 
+        const configureTool = async (tool) => {
+          configuring.value = tool.id;
+          errorMsg.value = null;
+          try {
+            const res = await fetch(`/api/configure/${tool.id}`, { method: 'POST' });
+            const data = await res.json();
+            if (data.success) {
+              showToast(`${tool.name} 配置成功!`);
+              await loadTools();
+            } else {
+              showToast(data.message || '配置失败', 'error');
+              errorMsg.value = tool.id;
+            }
+          } catch (e) {
+            showToast('配置请求失败', 'error');
+            errorMsg.value = tool.id;
+          } finally {
+            configuring.value = null;
+          }
+        };
+
         onMounted(() => {
           loadTools();
         });
@@ -514,6 +589,7 @@
           loading,
           installing,
           uninstalling,
+          configuring,
           errorMsg,
           toast,
           installedCount,
@@ -525,6 +601,7 @@
           canInstall,
           loadTools,
           installTool,
+          configureTool,
           uninstallTool
         };
       }
