@@ -452,6 +452,7 @@
         const uninstalling = ref(null);
         const configuring = ref(null);
         const errorMsg = ref(null);
+        const toast = ref({ show: false, message: '', type: 'success' });
 
         const installedCount = computed(() => tools.value.filter(t => t.installed).length);
         const notInstalledCount = computed(() => tools.value.filter(t => !t.installed).length);
