@@ -15,8 +15,8 @@ Mac 开发环境一键安装工具，通过网页可视化管理工具安装状�
 
 | 类别 | 工具 |
 |------|------|
-| 包管理器 | Homebrew, NPM |
-| 编程语言 | Ruby (RVM), Node.js |
+| 包管理器 | Homebrew |
+| 编程语言 | Ruby (RVM), Node.js (NVM) |
 | AI 工具 | OpenCode, oh-my-opencode |
 | Shell | Oh My Zsh |
 | Zsh 插件 | zsh-syntax-highlighting, zsh-autosuggestions, autojump |
@@ -27,11 +27,12 @@ Mac 开发环境一键安装工具，通过网页可视化管理工具安装状�
 ## 依赖关系
 
 ```
+NVM
+└── Node.js
+    ├── OpenCode
+    │   └── oh-my-opencode
+
 Homebrew
-├── Node.js
-│   ├── NPM
-│   └── OpenCode
-│       └── oh-my-opencode
 ├── VS Code
 ├── LazyGit
 ├── XcodeGen
