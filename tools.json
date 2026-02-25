@@ -87,25 +87,25 @@
     {
       "id": "zsh-syntax-highlighting",
       "name": "zsh-syntax-highlighting",
-      "description": "Zsh 语法高亮插件",
-      "check": "test -d ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting",
-      "checkInstalled": "test -d ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting",
-      "install": "git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting",
-      "uninstall": "rm -rf ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting",
-      "getPath": "echo ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting",
-      "dependsOn": ["oh-my-zsh"],
+      "description": "Zsh 语法高亮插件（Homebrew）",
+      "check": "test -f /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh",
+      "checkInstalled": "test -f /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh",
+      "install": "brew install zsh-syntax-highlighting",
+      "uninstall": "brew uninstall zsh-syntax-highlighting",
+      "getPath": "echo /opt/homebrew/share/zsh-syntax-highlighting",
+      "dependsOn": ["homebrew"],
       "category": "zsh-plugin"
     },
     {
       "id": "zsh-autosuggestions",
       "name": "zsh-autosuggestions",
       "description": "Zsh 自动建议插件",
-      "check": "test -d ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions",
-      "checkInstalled": "test -d ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions",
-      "install": "git clone https://github.com/zsh-users/zsh-autosuggestions ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions",
-      "uninstall": "rm -rf ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions",
-      "getPath": "echo ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions",
-      "dependsOn": ["oh-my-zsh"],
+      "check": "test -f ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh || test -f /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh",
+      "checkInstalled": "test -f ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh || test -f /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh",
+      "install": "git clone https://github.com/zsh-users/zsh-autosuggestions ~/.zsh/zsh-autosuggestions",
+      "uninstall": "rm -rf ~/.zsh/zsh-autosuggestions",
+      "getPath": "echo ~/.zsh/zsh-autosuggestions",
+      "dependsOn": [],
       "category": "zsh-plugin"
     },
     {
@@ -117,7 +117,7 @@
       "install": "brew install autojump",
       "uninstall": "brew uninstall autojump",
       "getPath": "which j",
-      "dependsOn": ["homebrew", "oh-my-zsh"],
+      "dependsOn": ["homebrew"],
       "category": "zsh-plugin"
     },
     {
