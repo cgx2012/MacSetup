@@ -1,0 +1,22 @@
+{
+  "name": "macsetup",
+  "version": "1.0.0",
+  "description": "Mac 开发环境一键安装工具 - 通过网页可视化管理工具安装状态和依赖",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "mac",
+    "setup",
+    "homebrew",
+    "installation",
+    "automation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
