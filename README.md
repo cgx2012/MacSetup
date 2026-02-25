@@ -49,6 +49,26 @@ RVM
 
 ## 快速开始
 
+### 前置要求
+
+全新 Mac 需要先安装基础环境：
+
+```bash
+# 1. 安装 Homebrew（如果没有）
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# 2. 安装 Node.js（临时，用于运行 npm install）
+brew install node
+
+# 3. 安装 NVM（可选，后续通过 MacSetup 网页管理）
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+source ~/.nvm/nvm.sh
+nvm install --lts
+nvm use --lts
+```
+
+### 1. 克隆项目
+
 ### 1. 克隆项目
 
 ```bash
