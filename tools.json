@@ -147,11 +147,11 @@
     {
       "id": "oh-my-opencode",
       "name": "oh-my-opencode",
-      "description": "OpenCode 配置文件",
+      "description": "OpenCode 插件配置（LLM 开发工作流）",
       "check": "test -f ~/.config/opencode/oh-my-opencode.json",
       "checkInstalled": "test -f ~/.config/opencode/oh-my-opencode.json",
-      "install": "echo '请在 OpenCode 中运行 :config 命令初始化'",
-      "uninstall": "rm -f ~/.config/opencode/oh-my-opencode.json",
+      "install": "curl -s https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/refs/heads/master/docs/guide/installation.md | bash",
+      "uninstall": "jq '.plugin = [.plugin[] | select(. != \"oh-my-opencode\")]' ~/.config/opencode/opencode.json > /tmp/oc.json && mv /tmp/oc.json ~/.config/opencode/opencode.json && rm -f ~/.config/opencode/oh-my-opencode.json",
       "getPath": "echo ~/.config/opencode",
       "dependsOn": ["opencode"],
       "category": "ai-tool"
